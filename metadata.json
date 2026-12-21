@@ -1,0 +1,6 @@
+{
+  "name": "Campeonato Mundial de Bochas 2027",
+  "description": "Tanteador internacional en tiempo real para el Campeonato Mundial de Bochas 2027 en Argentina, con 8 canchas independientes, banderas de 195 países, cronómetro con alerta de 1 minuto y control móvil por PIN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
