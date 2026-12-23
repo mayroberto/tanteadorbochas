@@ -1,29 +1,96 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Campeonato Mundial de Bochas 2027</title>
-    <meta
-      name="description"
-      content="Tanteador internacional en tiempo real para el Campeonato Mundial de Bochas 2027 en Argentina, con 8 canchas independientes, banderas de 195 países, cronómetro regresivo y control móvil por PIN."
-    />
-    <meta property="og:title" content="Campeonato Mundial de Bochas 2027" />
-    <meta
-      property="og:description"
-      content="Tablero oficial para pantalla grande, mesas de control independientes y acceso móvil con PIN de 4 dígitos."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#060d18] text-slate-50 antialiased selection:bg-sky-400/30 selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+@import "tailwindcss";
+@import "flag-icons/css/flag-icons.min.css";
+
+@theme {
+  --font-display: "Barlow Condensed", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-arena-950: #060d18;
+  --color-arena-900: #091322;
+  --color-arena-850: #0d1a2d;
+  --color-arena-800: #12233b;
+  --color-celeste-400: #60c5f5;
+  --color-celeste-500: #38bdf8;
+  --color-championship-gold: #f0c24b;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #060d18;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    min-height: 100%;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    font-family: inherit;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.88;
+}
+
+/* Crisp SVG flag container */
+.fi.flag-box {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  line-height: normal;
+  display: inline-block;
+}
+
+@keyframes subtleFlash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.animate-timer-warn {
+  animation: subtleFlash 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-timer-warn {
+    animation: none;
+  }
+}
+
+/* Subtle dark scrollbars for control room */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060d18;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e324d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2b476d;
+}
